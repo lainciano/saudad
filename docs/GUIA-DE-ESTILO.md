@@ -47,7 +47,7 @@ Os pixels são escolhidos um a um: detalhes pequenos (linhas de texto no papel, 
 
 ## Paleta
 
-No máximo 32 cores, com a fonte da verdade em `palette/saudad.toml`. Rascunho atual, até ser congelada:
+No máximo 32 cores, com a fonte da verdade em `palette/saudad.toml`. Paleta v1, **congelada em 2026-11-18** (mudanças exigem decisão explícita e registro aqui):
 
 | Caractere | Cor | Nome |
 |---|---|---|

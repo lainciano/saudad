@@ -1,4 +1,4 @@
-# Paleta saudad (rascunho Luna). char = ["#RRGGBB" ou "#RRGGBBAA", "nome"]
+# Paleta saudad v1 — CONGELADA em 2026-11-18 (aprovada pelo Luciano). Mudar cor ou adicionar exige decisão explícita e registro em docs/GUIA-DE-ESTILO.md. char = ["#RRGGBB" ou "#RRGGBBAA", "nome"]
 # Fonte da verdade; saudad.gpl e saudad.hex são gerados por tools/export_palette.py.
 [colors]
 y = ["#FFE38A", "amarelo-claro"]
