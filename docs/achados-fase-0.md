@@ -19,3 +19,9 @@ Validação feita em 2026-11-17, com o tema instalado em `~/.local/share/icons/s
 - Dolphin e Nautilus com o tema ativado.
 - Qt com `Threshold` de 22px fora do Quickshell.
 - Os 4 tamanhos foram desenhados com um gerador descartável de formas; o 16px da bateria e os continentes do globo merecem redesenho à mão.
+
+## Fechamento da Fase 0 (2026-11-18)
+- Paleta v1 congelada (28 cores) e estilo dos 5 ícones de prova aprovado pelo Luciano, depois da revisão visual (Opus) e da rodada de correção (e1e5afc).
+- Ciclo Aseprite verificado em modo headless (grid2png → edição → png2grid, diff de 1 linha; cor fora da paleta recusada). Interface gráfica ainda não testada.
+- Não verificado: GTK/Qt com o tema ativo (Nautilus, Dolphin), Flatpak, recolor de simbólicos.
+- Próximo: Fase 1 (cerca de 60 ícones simbólicos e de status para a shell). Nada aplicado no sistema.
