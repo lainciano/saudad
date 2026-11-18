@@ -1,0 +1,7 @@
+# canônico = [nomes alternativos: Icon= do .desktop, classe da janela, id Flatpak]
+[aliases]
+"utilities-terminal" = ["org.gnome.Ptyxis", "kitty", "com.system76.CosmicTerm", "org.gnome.Terminal", "org.kde.konsole"]
+"web-browser" = ["firefox", "app.zen_browser.zen", "google-chrome", "vivaldi"]
+"folder" = ["inode-directory"]
+
+[symbolic]
