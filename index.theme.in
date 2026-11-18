@@ -1,0 +1,7 @@
+[Icon Theme]
+Name=saudad
+Comment=Pixel art icon theme with early-2000s nostalgia
+Inherits=Papirus,breeze,Adwaita,hicolor
+Example=folder
+Directories={directories}
+ScaledDirectories={scaled}

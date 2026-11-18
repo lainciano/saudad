@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""build.py [--out dist]: gera dist/saudad."""
+import argparse, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from saudad.build import build
+
+root = Path(__file__).resolve().parents[1]
+ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(root / "dist"))
+print(build(root, Path(ap.parse_args().out)))
