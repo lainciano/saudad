@@ -20,6 +20,18 @@ Direção: **Luna Pixel**. Pixel art com a nostalgia do Windows XP, desenhada do
 
 As grades-modelo em `templates/` marcam essa área em vermelho.
 
+## Cantos arredondados (regra do tema)
+
+Toda silhueta tem cantos arredondados, sem exceção:
+- 16 px: degrau de 1 px (o pixel do canto some e o contorno acompanha);
+- 24 px: degrau de 1 px;
+- 32 e 48 px: degraus de 2 px (32) e 3 px (48), em escada regular (2-1, 3-2-1).
+- Cantos internos (papel dentro da pasta, tela do terminal) também acompanham, mas o que importa é a silhueta externa.
+
+## Desenho à mão
+
+Os pixels são escolhidos um a um: detalhes pequenos (linhas de texto no papel, brilhos em L, divisórias de células), pontilhado (dithering) em xadrez de 2 linhas nas transições de sombra e brilho pontual (`w`). Nada de formas geradas por regra: o código só ajuda a montar a grade, e a arte é decidida pixel a pixel. O 48 pode partir do desenho de 24 dobrado, desde que receba detalhes próprios no 48.
+
 ## Luz, sombreamento e contorno
 
 - Luz de cima à esquerda.

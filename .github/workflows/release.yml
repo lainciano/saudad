@@ -14,8 +14,7 @@ jobs:
       - run: pip install pillow pytest
       - run: make test lint build sheet
       - run: tar -cJf "saudad-${GITHUB_REF_NAME}.tar.xz" -C dist saudad
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            saudad-${{ github.ref_name }}.tar.xz
-            dist/contact-sheet.png
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "saudad-${GITHUB_REF_NAME}.tar.xz" dist/contact-sheet.png --title "$GITHUB_REF_NAME" --generate-notes
