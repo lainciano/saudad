@@ -1,0 +1,21 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow pytest
+      - run: make test lint build sheet
+      - run: tar -cJf "saudad-${GITHUB_REF_NAME}.tar.xz" -C dist saudad
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            saudad-${{ github.ref_name }}.tar.xz
+            dist/contact-sheet.png

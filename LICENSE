@@ -1,0 +1,16 @@
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+A arte do saudad (tudo em src/, templates/ e os ícones gerados em dist/) é
+licenciada sob Creative Commons Attribution-ShareAlike 4.0 International.
+Texto legal: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Atenção: o texto integral da licença será incluído antes da primeira release.
+
+Ressalva: os ícones são desenhados pelo Claude (IA) sob a direção de arte e
+as correções de Luciano Rodrigues. Em alguns países, arte gerada por IA sem
+contribuição humana substancial pode não ter proteção de direito autoral; a
+licença acima vale na medida em que houver direito autoral a licenciar.
+Isto não é aconselhamento jurídico.
+
+As ferramentas (tools/, tests/, install.sh, Makefile, .github/) usam a
+licença MIT: veja LICENSE-code.

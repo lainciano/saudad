@@ -1,0 +1,21 @@
+name: Pedir ícone
+description: Peça um ícone para um app que o saudad ainda não cobre
+labels: ["pedido de ícone"]
+body:
+  - type: input
+    id: app
+    attributes: { label: Nome do app, placeholder: "Ex.: Thunderbird" }
+    validations: { required: true }
+  - type: input
+    id: icon
+    attributes: { label: "Linha Icon= do .desktop", placeholder: "Ex.: org.mozilla.Thunderbird" }
+    validations: { required: true }
+  - type: input
+    id: wmclass
+    attributes: { label: "StartupWMClass ou classe da janela", placeholder: "Ex.: thunderbird" }
+  - type: input
+    id: flatpak
+    attributes: { label: Id Flatpak (se houver) }
+  - type: textarea
+    id: notes
+    attributes: { label: Observações }
