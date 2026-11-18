@@ -1,0 +1,32 @@
+GIMP Palette
+Name: saudad
+Columns: 4
+#
+255 227 138	y amarelo-claro
+247 200  67	Y amarelo-medio
+217 151  26	u amarelo-escuro
+122  78   6	U amarelo-contorno
+125 178 255	b azul-claro
+ 47 111 228	B azul-medio
+ 26  71 184	n azul-escuro
+ 10  35 102	N azul-contorno
+155 224 127	g verde-claro
+ 70 180  61	G verde-medio
+ 37 127  40	v verde-escuro
+ 14  68  21	V verde-contorno
+245 244 239	c cinza-claro
+214 211 200	C cinza-medio
+161 157 144	x cinza-escuro
+ 69  67  60	X cinza-contorno
+255 154 122	r vermelho-claro
+227  80  46	R vermelho-medio
+168  48  26	e vermelho-escuro
+ 88  21  10	E vermelho-contorno
+255 233 140	d dourado-claro
+246 197  49	D dourado-medio
+204 141  14	f dourado-escuro
+107  67   0	F dourado-contorno
+255 255 255	w brilho
+ 14  20  32	k tinta
+ 16  20  32	s sombra
+190 190 190	# simbolico
