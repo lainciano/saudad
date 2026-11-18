@@ -5,11 +5,11 @@
 .NbbbbbbbbbbbbN.
 .NBwwwwwBBBrrBN.
 .NnnnnnnnnneenN.
-.NkGGGGGGkkkkkN.
-.NkgkkkkkkkkkkN.
-.NkkgkkgggkkkkN.
-.NkgkkkgggkkkkN.
-.NkkkkkkkkkkkkN.
+.NBkkkkkkkkkkBN.
+.NBkgkkkkkkkkBN.
+.NBkkgkkGGGkkBN.
+.NBkgkkkGGGkkBN.
+.NnnnnnnnnnnnnN.
 ..NNNNNNNNNNNN..
 ................
 ................

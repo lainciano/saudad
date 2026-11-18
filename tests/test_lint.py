@@ -63,3 +63,29 @@ def test_alias_must_be_a_list(fake_repo):
     add_icon(fake_repo, "places", "folder")
     (fake_repo / "aliases.toml").write_text('[aliases]\n"folder" = "vlc"\n[symbolic]\n')
     assert any("lista" in p for p in lint(fake_repo))
+
+def _with_shadow(fake_repo, mutate):
+    add_icon(fake_repo, "places", "folder")
+    p = fake_repo / "src/32/places/folder.txt"
+    rows = [list(r) for r in p.read_text().splitlines()]
+    mutate(rows)
+    p.write_text("\n".join("".join(r) for r in rows) + "\n")
+
+def test_shadow_down_right_ok(fake_repo):
+    def m(r):  # corpo ocupa 1..30; sombra em x=31 e y=31 só cabe se houver espaço: reduz o corpo
+        for y in range(32):
+            for x in range(32):
+                r[y][x] = "B" if 2 <= x < 29 and 2 <= y < 29 else "."
+        for y in range(3, 30): r[y][29] = "s"
+        for x in range(3, 30): r[29][x] = "s"
+    _with_shadow(fake_repo, m)
+    assert lint(fake_repo) == []
+
+def test_shadow_halo_left_is_flagged(fake_repo):
+    def m(r):
+        for y in range(32):
+            for x in range(32):
+                r[y][x] = "B" if 4 <= x < 29 and 4 <= y < 29 else "."
+        for y in range(4, 29): r[y][3] = "s"
+    _with_shadow(fake_repo, m)
+    assert any("sombra" in p for p in lint(fake_repo))

@@ -42,6 +42,8 @@ def lint(root: Path) -> list[str]:
                 continue
             if icon.symbolic and set("".join(rows)) - {".", "#"}:
                 probs.append(f"{rel(path)}: ícone simbólico só pode usar '#' e '.'")
+            if not icon.symbolic:
+                probs.extend(f"{rel(path)}:{y}:{x} {m}" for y, x, m in _shadow_problems(rows))
 
     color_names = {i.name for i in icons if not i.symbolic}
     sym_names = {i.name for i in icons if i.symbolic}
@@ -63,3 +65,13 @@ def lint(root: Path) -> list[str]:
                     probs.append(f"aliases.toml: [{label}] alias duplicado '{alt}' ('{seen[alt]}' e '{canon}')")
                 seen[alt] = canon
     return probs
+
+
+def _shadow_problems(rows: list[str]):
+    """Sombra 's' só cai para baixo e à direita: cada 's' tem de ter corpo em (x-1,y), (x,y-1) ou (x-1,y-1)."""
+    n = len(rows)
+    body = lambda x, y: 0 <= x < n and 0 <= y < n and rows[y][x] not in ".s"
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch == "s" and not (body(x - 1, y) or body(x, y - 1) or body(x - 1, y - 1)):
+                yield y + 1, x + 1, "sombra fora do deslocamento para baixo e à direita (halo)"
