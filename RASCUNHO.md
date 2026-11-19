@@ -7,4 +7,6 @@ em release nem em integração**. Estão sendo refeitos à mão em lotes pequeno
 Refeitos à mão e aprovados: família Wi‑Fi (signal-excellent/good/ok/weak/none, offline).
 Refeitos à mão e aprovados: volume (high/medium/low/muted) e Bluetooth (active/disabled).
 Refeitos à mão e aprovados: bateria (full/good/low/caution/empty/good-charging/missing; battery-good agora é pílula), notificação e diálogos (notification, notification-disabled, dialog-error/warning/information, system-shutdown) e a revisão dos lotes 1-3 (32/48 desenhados nos próprios tamanhos).
-Refeitos à mão, aguardando aprovação: lote 5, clima e brilho (weather-clear, display-brightness, weather-clear-night, weather-few-clouds, weather-overcast, weather-showers, weather-windy, weather-humidity, weather-severe-alert).
+Refeitos à mão e aprovados: lote 5, clima e brilho (weather-clear, display-brightness, weather-clear-night, weather-few-clouds, weather-overcast, weather-showers, weather-windy, weather-humidity, weather-severe-alert). Convenção do clima: céu azul com sol/lua amarelos e nuvens brancas.
+
+Ainda rascunho (gerados por código, não usar): ações/edição, mídia, dispositivos, categorias, emblemas e os demais de status (rede cabeada, VPN, local, microfone, ampulheta, cronômetro etc.).
