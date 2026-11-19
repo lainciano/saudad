@@ -2,14 +2,14 @@
 ..VVVVVVVVVVVV..
 .VVggggggggggVV.
 .VggggggggggggV.
-.VggwwwwwwwwggV.
+.VgggwwwwwwgggV.
 .VGGwwwwwwwwGGV.
 .VGGwwwwwwwwGGV.
 .VGGwwwwwwwwGGV.
 .VGGwwwwwwwwGGV.
 .VGGwwwwwwwwGGV.
 .VGGwwwwwwwwGGV.
-.VvvwwwwwwwwvvV.
+.VvvvwwwwwwvvvV.
 .VvvvvvvvvvvvvV.
 .VVvvvvvvvvvvVV.
 ..VVVVVVVVVVVV..
