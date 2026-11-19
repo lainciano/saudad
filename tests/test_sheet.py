@@ -48,3 +48,9 @@ def test_pill_build_is_square_and_rounded():
     assert len(rows) == 32 and all(len(r) == 32 for r in rows)
     assert rows[2][2] == "."          # canto arredondado
     assert "N" in rows[16] and "s" in "".join(rows)
+
+def test_compose_places_glyph_inside_pill():
+    from saudad.pills import compose, double
+    rows = compose(24, ["###", "#.#"], "blue", {"#": "w"})
+    assert len(rows) == 24 and "w" in "".join(rows) and rows[0] == "." * 24
+    assert double(["#."]) == ["##..", "##.."]

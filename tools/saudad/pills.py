@@ -71,3 +71,37 @@ def build(size: int, glyph_bits: list[list[bool]], color: str, glyph_char: str) 
             if x + 1 < size and y + 1 < size and (x + 1, y + 1) not in body:
                 g[y + 1][x + 1] = "s"
     return ["".join(r) for r in g]
+
+
+def compose(size: int, glyph: list[str], color: str, chars: dict[str, str]) -> list[str]:
+    """Pílula com glifo multicolor desenhado à mão. `glyph` usa símbolos mapeados por `chars` ('.' = fundo da pílula)."""
+    lo, mid, dk, ol = PAL[color]
+    m, sz, ins = BADGE[size]
+    g = [["."] * size for _ in range(size)]
+    for x, y in rrect(m, m, sz, sz, ins):
+        g[y][x] = ol
+    for x, y in rrect(m + 1, m + 1, sz - 2, sz - 2, ins):
+        k = (y - (m + 1)) / (sz - 2)
+        g[y][x] = lo if k < 0.18 else (mid if k < 0.72 else dk)
+    gh, gw = len(glyph), max(len(r) for r in glyph)
+    ox = m + 1 + (sz - 2 - gw) // 2
+    oy = m + 1 + (sz - 2 - gh) // 2
+    for y, row in enumerate(glyph):
+        for x, ch in enumerate(row):
+            if ch != "." and ch in chars:
+                g[oy + y][ox + x] = chars[ch]
+    if size >= 32:
+        body = {(x, y) for y in range(size) for x in range(size) if g[y][x] != "."}
+        for x, y in body:
+            if x + 1 < size and y + 1 < size and (x + 1, y + 1) not in body:
+                g[y + 1][x + 1] = "s"
+    return ["".join(r) for r in g]
+
+
+def double(glyph: list[str]) -> list[str]:
+    """Ampliação por vizinho mais próximo (2×)."""
+    out = []
+    for row in glyph:
+        d = "".join(c * 2 for c in row)
+        out += [d, d]
+    return out
