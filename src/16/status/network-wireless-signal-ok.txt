@@ -3,10 +3,10 @@
 .NNbbbbbbbbbbNN.
 .NbbnnnnnnnnbbN.
 .NbnnbbbbbbnnbN.
-.NnBBBBBBBBBBnN.
-.NnBBnnnnnnBBnN.
-.NBBnBBBBBBnBBN.
-.NBnBBwwwwBBnBN.
+.NNBBBBBBBBBBNN.
+.NNBBNNNNNNBBNN.
+.NBBNBBBBBBNBBN.
+.NBNBBwwwwBBNBN.
 .NBBBwBBBBwBBBN.
 .NBBBBBBBBBBBBN.
 .NnnnnnwwnnnnnN.

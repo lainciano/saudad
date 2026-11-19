@@ -3,8 +3,8 @@
 .NNbbbbbbbbbbNN.
 .NbbnnnnnnnnbbN.
 .NbnnbbbbbbnnbN.
-.NnBBBBBBBBBBnN.
-.NnBBwwwwwwBBnN.
+.NNBBBBBBBBBBNN.
+.NNBBwwwwwwBBNN.
 .NBBwBBBBBBwBBN.
 .NBwBBwwwwBBwBN.
 .NBBBwBBBBwBBBN.
