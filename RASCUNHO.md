@@ -10,4 +10,7 @@ Refeitos à mão e aprovados: lote 6, rede cabeada (network-wired, -disconnected
 Refeitos à mão e aprovados: lote 7, edição (edit-copy, edit-delete, edit-clear-all, edit-paste-disabled, document-open, zoom-in) e visualização/ajustes (view-refresh, view-reveal, view-conceal, preferences-system, preferences-other, emblem-sync). Frágeis em 16 px: edit-clear-all, edit-paste-disabled, emblem-sync, view-conceal, view-refresh.
 Refeitos à mão e aprovados: lote 8, dispositivos (computer, video-display, -disabled, input-keyboard, input-gaming, camera-video), categorias (applications-multimedia, audio-x-generic, x-office-calendar, accessories-dictionary, applications-all, widgets, preferences-color, applications-engineering) e diversos (process-working, timer, speedometer, dialog-messages, bluetooth-searching, selection-rectangle, window-select, zoom-fit-best, emblem-link, emblem-link-broken). Frágeis em 16 px: preferences-color, bluetooth-searching, emblem-link-broken, timer, selection-rectangle.
 
-Fase 1 (status/ações/dispositivos/categorias) concluída: todos os ícones foram refeitos à mão. Próximo: Fase 2 (ícones de aplicativos).
+
+Fase 1 (status/ações/dispositivos/categorias) concluída: todos os ícones refeitos à mão.
+Fase 2 em andamento (estilo objeto Luna, não pílula). Lote 9 aprovado: pastas (user-home, user-desktop, folder-documents/download/pictures/music/videos, user-trash, user-trash-full) e tipos de arquivo (mimetypes/: text, image, audio, video, pdf, package, script, executable, font, octet-stream). audio-x-generic colorido de categories removido (duplicava o de mimetypes; fica só o simbólico).
+Frágil em 16 px: marcas das pastas, user-trash-full vs. user-trash, application-x-executable (32/48 sem detalhe), font-x-generic (peso).
