@@ -63,3 +63,33 @@ def make_templates(dest: Path, zoom: int = 8) -> list[Path]:
         d.rectangle([m * zoom, m * zoom, (s - m) * zoom - 1, (s - m) * zoom - 1], outline=(0xE0, 0x30, 0x30), width=2)
         p = dest / f"grade-{s}.png"; img.save(p); out.append(p)
     return out
+
+
+def symbolic_sheet(src_dir: Path, out: Path, cols: int = 8, zoom: int = 4) -> Path:
+    """Folha dos simbólicos (grades de src/symbolic) em 16 e 24 px, sobre vidro escuro e claro."""
+    src = Path(src_dir) / "symbolic"
+    names = sorted({(p.parent.name, p.stem) for p in (src / "16").glob("*/*.txt")})
+    cell_w = (16 + 24) * zoom + 3 * PAD + 130
+    cell_h = 24 * zoom + 2 * PAD + 12
+    rows = (len(names) + cols - 1) // cols
+    band = rows * cell_h
+    sheet = Image.new("RGB", (cols * cell_w, band * 2), DARK)
+    sheet.paste(LIGHT, (0, band, cols * cell_w, band * 2))
+    draw = ImageDraw.Draw(sheet)
+    for b, (y0, fg) in enumerate(((0, LIGHT), (band, DARK))):
+        for i, (ctx, name) in enumerate(names):
+            ox = (i % cols) * cell_w + PAD
+            oy = y0 + (i // cols) * cell_h + PAD
+            x = ox
+            for s in (24, 16):
+                f = src / str(s) / ctx / f"{name}.txt"
+                if not f.exists():
+                    continue
+                for yy, row in enumerate(f.read_text().splitlines()):
+                    for xx, ch in enumerate(row):
+                        if ch == "#":
+                            draw.rectangle([x + xx * zoom, oy + yy * zoom, x + xx * zoom + zoom - 1, oy + yy * zoom + zoom - 1], fill=fg)
+                x += s * zoom + PAD
+            draw.text((ox, oy + 24 * zoom + 2), name[:28], fill=fg)
+    sheet.save(out)
+    return Path(out)

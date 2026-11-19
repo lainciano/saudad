@@ -25,3 +25,12 @@ def test_install_user_tmp_home(fake_repo, tmp_path):
     assert all(p in (home / ".local", home / ".local/share") for p in created)
     subprocess.run([script, "--user", "--uninstall"], check=True, env=env)
     assert not (home / ".local/share/icons/saudad").exists()
+
+def test_symbolic_sheet_renders_pixels(fake_repo, tmp_path):
+    from saudad.sheet import symbolic_sheet
+    from conftest import add_icon
+    add_icon(fake_repo, "status", "network-wired", sizes=(16, 24), symbolic=True)
+    out = symbolic_sheet(fake_repo / "src", tmp_path / "s.png")
+    from PIL import Image
+    im = Image.open(out).convert("RGB")
+    assert im.size[0] > 100 and len({im.getpixel((x, y)) for x in range(0, im.size[0], 3) for y in range(0, im.size[1], 3)}) >= 3
