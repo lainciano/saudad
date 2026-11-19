@@ -1,0 +1,16 @@
+................
+..XXXXXXXXXXXX..
+.XXccccccccccXX.
+.XcccccwwcccwcX.
+.XccccwwwwcwccX.
+.XCCCCwwwCwCCCX.
+.XCCCCwwCwCCCCX.
+.XCwCCwCwCCCwCX.
+.XCwCCCwCwCCwCX.
+.XCCwCwCwCCwCCX.
+.XCCCwCwwwwCCCX.
+.XxxwxxwwxxxxxX.
+.XxwxxwwwwxxxxX.
+.XXxxxxxxxxxxXX.
+..XXXXXXXXXXXX..
+................

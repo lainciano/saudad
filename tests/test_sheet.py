@@ -34,3 +34,17 @@ def test_symbolic_sheet_renders_pixels(fake_repo, tmp_path):
     from PIL import Image
     im = Image.open(out).convert("RGB")
     assert im.size[0] > 100 and len({im.getpixel((x, y)) for x in range(0, im.size[0], 3) for y in range(0, im.size[1], 3)}) >= 3
+
+def test_pill_resample_keeps_stroke_and_size():
+    from saudad.pills import resample
+    bits = [[x in (11, 12) for x in range(24)] for y in range(24)]  # traço vertical de 2 px em 24
+    out = resample(bits, 14)
+    assert len(out) == 14 and all(len(r) == 14 for r in out)
+    assert any(out[7]) and sum(out[7]) in (1, 2)
+
+def test_pill_build_is_square_and_rounded():
+    from saudad.pills import build
+    rows = build(32, [[True] * 24 for _ in range(24)], "blue", "w")
+    assert len(rows) == 32 and all(len(r) == 32 for r in rows)
+    assert rows[2][2] == "."          # canto arredondado
+    assert "N" in rows[16] and "s" in "".join(rows)
