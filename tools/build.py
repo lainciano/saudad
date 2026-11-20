@@ -6,5 +6,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from saudad.build import build
 
 root = Path(__file__).resolve().parents[1]
-ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(root / "dist"))
-print(build(root, Path(ap.parse_args().out)))
+ap = argparse.ArgumentParser(); ap.add_argument("--root", default=str(root)); ap.add_argument("--out", default=None)
+a = ap.parse_args(); r = Path(a.root).resolve()
+print(build(r, Path(a.out) if a.out else r / "dist"))

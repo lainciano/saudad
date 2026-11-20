@@ -66,3 +66,11 @@ def test_refuses_on_lint_error(fake_repo, tmp_path):
     add_icon(fake_repo, "places", "folder", sizes=(16,))
     with pytest.raises(SystemExit):
         build(fake_repo, tmp_path / "dist")
+
+def test_theme_name_comes_from_index_theme(tmp_path, fake_repo):
+    from conftest import add_icon
+    from saudad.build import build
+    add_icon(fake_repo, "apps", "demo")
+    (fake_repo / "index.theme.in").write_text("[Icon Theme]\nName=meu-tema\nInherits=hicolor\nDirectories={directories}\nScaledDirectories={scaled}\n")
+    out = build(fake_repo, tmp_path / "dist")
+    assert out.name == "meu-tema" and (out / "index.theme").exists()

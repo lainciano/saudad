@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import sys
 from dataclasses import dataclass
@@ -66,6 +67,12 @@ def _spec(path: str, size: int, scale: int, ctx: str) -> DirSpec:
     return DirSpec(path, size, scale, CONTEXTS[ctx], "Fixed")
 
 
+def _theme_name(root: Path) -> str:
+    """Nome do tema = Name= do index.theme.in (o pacote pessoal usa outro nome)."""
+    m = re.search(r"^Name=(.+)$", (Path(root) / "index.theme.in").read_text(), re.M)
+    return m.group(1).strip() if m else THEME
+
+
 def build(root: Path, out: Path) -> Path:
     root, out = Path(root), Path(out)
     probs = lint(root)
@@ -73,7 +80,7 @@ def build(root: Path, out: Path) -> Path:
         print("\n".join(probs), file=sys.stderr)
         raise SystemExit(1)
     pal = load_palette(root / "palette" / "saudad.toml")
-    theme = out / THEME
+    theme = out / _theme_name(root)
     if theme.exists():
         shutil.rmtree(theme)
     dirs: dict[str, DirSpec] = {}
