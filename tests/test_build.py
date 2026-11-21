@@ -74,3 +74,15 @@ def test_theme_name_comes_from_index_theme(tmp_path, fake_repo):
     (fake_repo / "index.theme.in").write_text("[Icon Theme]\nName=meu-tema\nInherits=hicolor\nDirectories={directories}\nScaledDirectories={scaled}\n")
     out = build(fake_repo, tmp_path / "dist")
     assert out.name == "meu-tema" and (out / "index.theme").exists()
+
+def test_real_repo_resolves_common_system_apps(tmp_path):
+    import os
+    from conftest import REPO
+    from saudad.build import build
+    out = build(REPO, tmp_path / "dist")
+    expect = {"firefox": "web-browser", "org.gnome.Nautilus": "system-file-manager", "org.gnome.Ptyxis": "utilities-terminal",
+              "vlc": "multimedia-video-player", "com.spotify.Client": "multimedia-audio-player", "thunderbird": "internet-mail",
+              "steam": "applications-games", "org.gnome.Calculator": "accessories-calculator", "org.gnome.Software": "system-software-install"}
+    for alias, canon in expect.items():
+        link = out / "48x48/apps" / f"{alias}.png"
+        assert link.is_symlink() and os.readlink(link) == f"{canon}.png", alias
