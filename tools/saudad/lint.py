@@ -8,7 +8,7 @@ from .catalog import COLOR_SIZES, CONTEXTS, SYMBOLIC_SIZES, load_aliases, scan
 from .grid import GridError, read_grid
 from .palette import load_palette
 
-NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")  # Icon= de apps usa maiúsculas (com.spotify.Client)
 ALIAS_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 

@@ -19,8 +19,12 @@ def test_symbolic_only_hash(fake_repo):
     assert any("simbólico" in p for p in lint(fake_repo))
 
 def test_bad_name(fake_repo):
-    add_icon(fake_repo, "places", "Folder")
+    add_icon(fake_repo, "places", "my folder")
     assert any("nome" in p for p in lint(fake_repo))
+
+def test_capitals_allowed_in_name(fake_repo):
+    add_icon(fake_repo, "apps", "com.spotify.Client")
+    assert not any("nome" in p for p in lint(fake_repo))
 
 def test_unknown_context(fake_repo):
     add_icon(fake_repo, "foo", "x")
